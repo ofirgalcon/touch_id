@@ -57,17 +57,6 @@ class Touch_id_controller extends Module_controller
         // Enhanced input validation - column names are lowercase with underscores
         $column = preg_replace("/[^a-z0-9_]/", '', strtolower($column));
         
-        // Whitelist allowed columns to prevent column injection (based on actual database columns)
-        $allowed_columns = [
-            'enabled', 'unlock', 'match_timeout', 'passcode_input_timeout'
-        ];
-        
-        if (!in_array($column, $allowed_columns) || empty($column)) {
-            jsonView(['error' => "Column '$column' not allowed"], 400);
-            return;
-        }
-
-        // Safe to use column name since it's whitelisted
         $sql = "SELECT COUNT(CASE WHEN `$column` = '1' THEN 1 END) AS 'yes',
                     COUNT(CASE WHEN `$column` = '0' THEN 1 END) AS 'no'
                     FROM touch_id
