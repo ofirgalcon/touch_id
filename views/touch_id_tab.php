@@ -3,7 +3,6 @@
 <h2><span data-i18n="touch_id.touch_id"></span></h2>
 <div id="touch_id-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
-
 <script>
 $(document).on('appReady', function(){
     var $touchIdCnt = $('#touch_id-cnt');
@@ -16,10 +15,7 @@ $(document).on('appReady', function(){
         if( ! d ||  d['enabled'] == null){
             // Change loading message to no data; claim badge so prefetch cannot stick.
             $('#touch_id-msg').text(i18n.t('no_data'));
-            $touchIdCnt.empty().hide()
-                .removeClass('alert-success alert-warning alert-danger alert-info')
-                .removeAttr('data-mr-badge-pending')
-                .attr('data-mr-badge-from-tab', '1');
+            $touchIdCnt.empty().hide();
 
         } else {
 
@@ -33,9 +29,7 @@ $(document).on('appReady', function(){
 
             $touchIdCnt
                 .text(i18n.t(badgeYes ? 'yes' : 'no'))
-                .removeClass('alert-success alert-warning alert-danger alert-info')
                 .addClass(badgeYes ? 'alert-success' : 'alert-warning')
-                .attr('data-mr-badge-from-tab', '1')
                 .css('display', '');
 
             // Generate rows from data
@@ -118,9 +112,6 @@ $(document).on('appReady', function(){
         // Fail ≠ no fingerprints: show ? so transient errors don't wipe a good prefetch.
         $touchIdCnt
             .text('?')
-            .removeClass('alert-success alert-warning alert-danger alert-info')
-            .addClass('alert-warning')
-            .removeAttr('data-mr-badge-pending data-mr-badge-from-tab')
             
             .css('display', '');
     });
