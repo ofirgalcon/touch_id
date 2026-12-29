@@ -35,7 +35,7 @@ class Touch_id_controller extends Module_controller
                     COUNT(CASE WHEN `fingerprints` = 'No fingerprints' OR `fingerprints` IS NULL THEN 1 END) AS 'no'
                     FROM touch_id
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('');
+                    ".get_machine_group_filter();
 
         $out = [];
         $queryobj = new Touch_id_model();
@@ -61,7 +61,7 @@ class Touch_id_controller extends Module_controller
                     COUNT(CASE WHEN `$column` = '0' THEN 1 END) AS 'no'
                     FROM touch_id
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('');
+                    ".get_machine_group_filter();
 
         $out = [];
         $queryobj = new Touch_id_model();
