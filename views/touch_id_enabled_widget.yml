@@ -2,7 +2,7 @@ type: button
 widget_id: touch_id_enabled-widget
 api_url: /module/touch_id/get_button_widget/enabled
 i18n_title: touch_id.enabled
-i18n_tooltip: "Red: Touch ID off. Green: on."
+i18n_tooltip: touch_id.tooltips.enabled
 listing_link: /show/listing/touch_id/touch_id
 icon: fa-hand-o-up
 buttons:

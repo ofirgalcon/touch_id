@@ -2,7 +2,7 @@ type: button
 widget_id: touch_id_unlock-widget
 api_url: /module/touch_id/get_button_widget/unlock
 i18n_title: touch_id.unlock_widget
-i18n_tooltip: "Red: Touch ID unlock off. Green: on."
+i18n_tooltip: touch_id.tooltips.unlock
 listing_link: /show/listing/touch_id/touch_id
 icon: fa-unlock
 buttons:

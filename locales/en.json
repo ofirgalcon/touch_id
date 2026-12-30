@@ -10,5 +10,10 @@
     "fingerprints": "Enrolled Fingerprints",
     "no_fingerprints": "No fingerprints",
     "fingerprint_one": "1 fingerprint",
-    "fingerprint_other": "__count__ fingerprints"
+    "fingerprint_other": "__count__ fingerprints",
+    "tooltips": {
+        "enabled": "Red: Touch ID off. Green: on.",
+        "fingerprints": "Green: fingerprints enrolled. Red: none.",
+        "unlock": "Red: Touch ID unlock off. Green: on."
+    }
 }
